@@ -8,8 +8,6 @@ import config
 
 # Định nghĩa tên lớp (Phải khớp với data.yaml: 0=fire, 1=smoke)
 CLASS_NAMES = ["smoke", "fire"]
-# Nếu bạn vẫn chưa sửa config.py, hãy giảm ngưỡng CONF_THRESHOLD tạm thời ở đây:
-# config.CONF_THRESHOLD = 0.2
 
 
 def main(source=0, save_output=False):
