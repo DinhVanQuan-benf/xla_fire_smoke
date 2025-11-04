@@ -115,6 +115,7 @@ def main(source=0, save_output=False, show=True, device=0):
             if moving:
                 text += f" Flow:{mag:.2f}"
 
+            check_smoke = cls == "smoke" and moving < 1
             if cls_name == "smoke":
                 color = (255, 0, 180)
             else:
@@ -125,7 +126,8 @@ def main(source=0, save_output=False, show=True, device=0):
                     color = (0, 255, 255)
 
             # --- Vẽ box ---
-            draw_box(frame, (x1, y1, x2, y2), text, color)
+            if not check_smoke:
+                draw_box(frame, (x1, y1, x2, y2), text, color)
 
         # --- Overlay FPS ---
         fps = 1.0 / (time.time() - fps_time)
