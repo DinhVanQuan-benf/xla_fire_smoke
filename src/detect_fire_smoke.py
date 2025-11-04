@@ -6,7 +6,7 @@ from draw_utils import draw_box, overlay_info
 from filter_utils import TemporalFilterIoU  # dùng class IoU mới
 import config
 
-CLASS_NAMES = ["smoke", "fire"]  # Phải đúng thứ tự trong data.yaml
+CLASS_NAMES = ["fire", "smoke"]  # Phải đúng thứ tự trong data.yaml
 
 
 def main(source=0, save_output=False):
