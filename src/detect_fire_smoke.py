@@ -115,7 +115,7 @@ def main(source=0, save_output=False, show=True, device=0):
             if moving:
                 text += f" Flow:{mag:.2f}"
 
-            check_smoke = cls == "smoke" and mag < 1
+            check_smoke = cls_name == "smoke" and mag < 0.9
             if cls_name == "smoke":
                 color = (255, 0, 180)
             else:
