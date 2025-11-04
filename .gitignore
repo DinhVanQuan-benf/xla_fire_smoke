@@ -5,8 +5,8 @@ __pycache__/
 .venv/
 
 # Dataset and media
-datasets/
 dataset/
+data_test/
 
 .vscode/
 
