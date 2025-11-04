@@ -15,7 +15,7 @@ def main(source=0, save_output=False):
         print(f"❌ Không thể mở nguồn video: {source}")
         return
 
-    model = YOLO("runs/detect/fire_smoke_yolov11/weights/best.pt")
+    model = YOLO("runs/detect/fire_smoke_yolov11_v2/weights/best.pt")
     fps_val = cap.get(cv2.CAP_PROP_FPS) or 20
     analyzer = FireSmokeAnalyzer(fps=fps_val)
 
