@@ -6,11 +6,16 @@ def train_model():
     model.train(
         data="dataset/data.yaml",  # đường dẫn tới dataset của bạn
         epochs=120,
-        imgsz=416,
-        batch=16,
+        imgsz=640,
+        batch=12,
         device=0,
         resume=True,
-        name="fire_smoke_yolov11_v3",
+        lr0=0.002,
+        name="fire_smoke_yolov11_v2",
+        mosaic=0.3,
+        hsv_v=0.3,
+        fliplr=0.5,
+        patience=15,
     )
 
 

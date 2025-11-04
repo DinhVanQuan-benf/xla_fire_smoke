@@ -34,7 +34,7 @@ def main(source=0, save_output=False, show=True, device=0):
     out = None
     if save_output:
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-        out = cv2.VideoWriter("./data_test/output.mp4", fourcc, fps_val, (w, h))
+        out = cv2.VideoWriter("./data_test/output3.mp4", fourcc, fps_val, (w, h))
         show = False  # ⚡ Không hiển thị khi đang ghi để tăng tốc
 
     fps_time = time.time()
@@ -115,8 +115,16 @@ def main(source=0, save_output=False, show=True, device=0):
             if moving:
                 text += f" Flow:{mag:.2f}"
 
-            is_confirmed_fire = cls_name == "fire" and flick and color_ok and moving
-            color = (0, 0, 255) if is_confirmed_fire else (0, 255, 255)
+            if cls_name == "smoke":
+                color = (255, 0, 180)
+            else:
+                # fire
+                if flick and color_ok:
+                    color = (0, 0, 255)  # đỏ: lửa thật (đáp ứng cả 3)
+                else:
+                    color = (0, 255, 255)
+
+            # --- Vẽ box ---
             draw_box(frame, (x1, y1, x2, y2), text, color)
 
         # --- Overlay FPS ---
